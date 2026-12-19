@@ -20,7 +20,7 @@ The site is plain HTML, CSS and JavaScript. There is no PHP, no database, no cPa
 5. Add the form environment variables below for both **Production** and **Preview** (use a separate test form/spam destination for Preview).
 6. Save and deploy. Branch pushes and pull requests automatically create Preview deployments; pushes to `main` update Production.
 
-`public/_headers` supplies security and cache headers. `public/_redirects` maps old `.php` URLs to the new clean URLs, redirects `/favicon.ico`, and serves `public/404.html` for unknown routes. There is no client-side router, so missing pages return a real 404 rather than a soft 200.
+`public/_headers` supplies security and cache headers. `public/_redirects` maps old `.php` URLs to the new clean URLs and rewrites `/favicon.ico` to the bundled icon. `public/404.html` is served automatically by Cloudflare Pages for missing static routes. There is no client-side router, so missing pages return a real 404 rather than a soft 200.
 
 ## Contact form
 

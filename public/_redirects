@@ -9,11 +9,5 @@
 /contact.php   /contact/  301
 /donate.php    /donate/   301
 
-# No PHP admin exists on a static deployment
-/admin/*       /404.html  404
-
 # Browsers that request the default favicon path
 /favicon.ico   /assets/images/favicon.ico  200
-
-# Unknown routes render the static 404 page
-/*             /404.html  404
