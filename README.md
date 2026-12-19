@@ -24,7 +24,7 @@ The site is plain HTML, CSS and JavaScript. There is no PHP, no database, no cPa
 
 ## Contact form
 
-The contact form posts JSON to `/api/contact`, served by `functions/contact.js`. Nothing is stored in this repository.
+The contact form posts JSON to `/api/contact`, served by `functions/api/contact.js`. Nothing is stored in this repository.
 
 | Variable | Purpose |
 | --- | --- |
@@ -35,7 +35,7 @@ The contact form posts JSON to `/api/contact`, served by `functions/contact.js`.
 
 Without variables set, `/api/contact` returns a clear "not configured" message and the form shows an email fallback. No live keys are committed.
 
-`functions/contact.js` validates name, message and email length/format and includes a hidden honeypot field.
+`functions/api/contact.js` validates name, message and email length/format and includes a hidden honeypot field.
 
 ## Edit content (no CMS)
 
