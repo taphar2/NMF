@@ -1,0 +1,6 @@
+.env
+.dev.vars
+*.log
+.DS_Store
+node_modules/
+.wrangler/

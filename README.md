@@ -1,0 +1,68 @@
+# Nuhu Mufumba Foundation (NMF) — static site
+
+A static, multi-page website for the proposed **Nuhu Mufumba Foundation** humanitarian initiative in rural Uganda. Tagline: **Humanity Through Service.**
+
+The site is plain HTML, CSS and JavaScript. There is no PHP, no database, no cPanel setup and no build step. Hosting is Cloudflare Pages, deployed from GitHub.
+
+> **Content status: draft / proposed.** Programme areas, appeal amounts, contact details and donation information are indicative until confirmed by NMF. Do not present unverified activity as completed history, and do not add impact figures or legal registration claims without written confirmation.
+
+## Deploy to Cloudflare Pages
+
+1. Push this repository to GitHub (production branch `main`).
+2. In Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Select the repository (`taphar2/NMF`) and click **Begin setup**.
+4. Build settings:
+   - **Framework preset:** None
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `public`
+   - **Root directory:** `/`
+   - **Production branch:** `main`
+5. Add the form environment variables below for both **Production** and **Preview** (use a separate test form/spam destination for Preview).
+6. Save and deploy. Branch pushes and pull requests automatically create Preview deployments; pushes to `main` update Production.
+
+`public/_headers` supplies security and cache headers. `public/_redirects` maps old `.php` URLs to the new clean URLs, redirects `/favicon.ico`, and serves `public/404.html` for unknown routes. There is no client-side router, so missing pages return a real 404 rather than a soft 200.
+
+## Contact form
+
+The contact form posts JSON to `/api/contact`, served by `functions/contact.js`. Nothing is stored in this repository.
+
+| Variable | Purpose |
+| --- | --- |
+| `FORMS_PROVIDER` | `web3forms` (default), `formspree`, or `custom` |
+| `FORMS_ENDPOINT` | Provider/webhook URL. Defaults to Web3Forms' submit URL when that provider is used. |
+| `FORMS_ACCESS_KEY` | Web3Forms access key, Formspree token, or webhook bearer token. |
+| `CONTACT_TO_EMAIL` | Address shown to visitors if the form is not configured; included in custom webhook payloads. |
+
+Without variables set, `/api/contact` returns a clear "not configured" message and the form shows an email fallback. No live keys are committed.
+
+`functions/contact.js` validates name, message and email length/format and includes a hidden honeypot field.
+
+## Edit content (no CMS)
+
+Edit the HTML files under `public/` and push to GitHub. Cloudflare rebuilds both previews and production automatically.
+
+- Home: `public/index.html`
+- About: `public/about/index.html`
+- Six programme areas: `public/programs/index.html` (and the cards on the home page)
+- Appeals: `public/appeals/index.html`
+- Gallery: `public/gallery/index.html` — add verified images to `public/assets/images/` and add `<div class="gallery-item"><img ...></div>` entries
+- Updates: add `public/updates/<slug>/index.html`, then add a card to `public/updates/index.html`; there is no admin importer
+- Contact details and donation placeholders: `public/contact/index.html`, `public/donate/index.html`, and the shared footer in every page
+- Branding: `public/assets/images/` (`logo.jpg`, `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`)
+
+Keep the draft framing: "Humanity Through Service.", the six programme areas, Islamic humanitarian focus, rural Uganda, and the accountability principles. Appeal amounts are indicative estimates. Do not add unverified registration claims, fake impact metrics, or completed-history claims.
+
+## Local preview
+
+```bash
+cd public
+python3 -m http.server 8081
+```
+
+Open `http://127.0.0.1:8081`. To test the form function locally, use `npx wrangler pages dev public` with a local, untracked `.dev.vars` file containing the variables above.
+
+## Move away from cPanel / co4.in
+
+- Point the domain at the Cloudflare Pages project (CNAME to `<project>.pages.dev`) and remove the old cPanel DNS records.
+- Email hosting is not included with Pages — arrange mail forwarding or a separate mail provider for the contact address.
+- The previous PHP admin, SQLite/MySQL database and social importer do not exist on this deployment. Content changes are made by editing and pushing static files.
