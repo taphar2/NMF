@@ -258,3 +258,6 @@ h1{font-size:clamp(2rem,5vw,3.6rem)} h2{font-size:clamp(1.7rem,4vw,2.6rem)} h3{f
 /* Static-site additions */
 .footer-draft{color:#d8cbbd;font-size:.85rem;margin:0}
 #form-status:empty{display:none}
+.program-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.program-media-grid img,.program-media > img{min-height:320px;height:320px;width:100%;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+@media (max-width:640px){.program-media-grid{grid-template-columns:1fr}.program-media-grid img,.program-media > img{height:260px;min-height:260px}}
