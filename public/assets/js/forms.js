@@ -2,6 +2,7 @@
 // The contact form posts JSON to /api/contact, a Cloudflare Pages Function.
 (function () {
   const form = document.getElementById('contact-form');
+ var WEB3FORMS_ACCESS_KEY = 'cb2082f0-12b2-4c54-8bc5-59309aad2ba3';
   if (form) {
     const status = document.getElementById('form-status');
     const button = form.querySelector('button[type="submit"]');
