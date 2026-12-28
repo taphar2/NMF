@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="" href="/">Home</a>
       <a class="" href="/about/">About</a>
       <a class="" href="/programs/">Programs</a>
@@ -86,20 +92,20 @@
 
     <div>
       <div class="donate-sidebar">
-        <span class="eyebrow" style="color:#f0d88a;">Why Give</span>
+        <span class="eyebrow">Why Give</span>
         <h3>Every act of giving matters.</h3>
         <p>When you give to Nuhu Mufumba Foundation, you support practical, community-centred action for people facing real hardship.</p>
-        <ul class="check-list" style="color:#eef5ef;">
-          <li style="border-color:rgba(255,255,255,.15);">Provide safe water to rural communities</li>
-          <li style="border-color:rgba(255,255,255,.15);">Feed hungry children and vulnerable families</li>
-          <li style="border-color:rgba(255,255,255,.15);">Support education and orphan care</li>
-          <li style="border-color:rgba(255,255,255,.15);">Strengthen health and community wellbeing</li>
-          <li style="border-color:rgba(255,255,255,.15);">Support faith and community development</li>
+        <ul class="check-list check-list-invert">
+          <li>Provide safe water to rural communities</li>
+          <li>Feed hungry children and vulnerable families</li>
+          <li>Support education and orphan care</li>
+          <li>Strengthen health and community wellbeing</li>
+          <li>Support faith and community development</li>
         </ul>
         <div class="mt-24">
           <a class="btn btn-gold" href="/contact/">Contact for Giving Support</a>
         </div>
-        <p class="footer-small mt-24" style="color:#d7e6dc !important;">Nuhu Mufumba Foundation handles support with care and accountability. Please verify official details before giving.</p>
+        <p class="trust-note">Nuhu Mufumba Foundation handles support with care and accountability. Please verify official details before giving.</p>
       </div>
     </div>
   </div>
@@ -109,7 +115,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

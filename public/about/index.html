@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="" href="/">Home</a>
       <a class="active" href="/about/">About</a>
       <a class="" href="/programs/">Programs</a>
@@ -87,41 +93,41 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Our Core Values</span>
       <h2>The principles that guide us</h2>
       <p class="lead">These values shape every decision we make and every community we serve.</p>
     </div>
     <div class="grid-4">
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Compassion</h3>
           <p>Recognizing human suffering and responding with kindness and care.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Integrity</h3>
           <p>Acting honestly and upholding strong ethical standards in all we do.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Human Dignity</h3>
           <p>Treating every person with respect, regardless of background or circumstance.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Service</h3>
           <p>Putting the needs and wellbeing of communities at the centre of our work.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Transparency</h3>
           <p>Being open and accountable in the use of resources and trust placed in us.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Equity</h3>
           <p>Promoting fair access to assistance, opportunity, and support.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Empowerment</h3>
           <p>Helping individuals and communities become more self-reliant and resilient.</p>
         </div>
-              <div class="value-card">
+              <div class="value-card reveal">
           <h3>Sustainability</h3>
           <p>Pursuing solutions that create lasting benefits for future generations.</p>
         </div>
@@ -138,27 +144,27 @@
         <li>Provide humanitarian assistance to individuals and families experiencing poverty, hardship, and emergencies.</li><li>Improve access to education through scholarships, learning materials, and school support initiatives.</li><li>Support orphans, vulnerable children, disadvantaged families, and individuals facing difficult circumstances.</li><li>Promote access to safe drinking water, sanitation facilities, and improved hygiene practices.</li><li>Support healthcare access, medical outreach, health awareness, and community wellbeing initiatives.</li><li>Address hunger and malnutrition through food assistance and sustainable food-security initiatives.</li><li>Support projects that improve living conditions, infrastructure, and general community welfare.</li><li>Promote youth and women empowerment through skills development and livelihood opportunities.</li><li>Support religious education, places of worship, and faith-based community initiatives where aligned with our mission.</li><li>Build partnerships with individuals, institutions, and organizations to expand humanitarian impact.</li>      </ul>
     </div>
     <div class="split-media">
-      <div class="content-card">
+      <div class="content-card reveal">
         <span class="eyebrow">Founder</span>
         <div class="founder-head">
           <div class="monogram" aria-hidden="true">NM</div>
           <div>
-            <h3 style="margin-bottom:4px;">Nuhu Mufumba</h3>
-            <p class="muted" style="margin:0;">Founder &amp; Managing Director</p>
+            <h3 class="mb-0">Nuhu Mufumba</h3>
+            <p class="muted mb-0">Founder &amp; Managing Director</p>
           </div>
         </div>
-        <p style="margin-top:16px;">Nuhu Mufumba leads Nuhu Mufumba Foundation (NMF) with a commitment to serve vulnerable people through practical, faith-inspired humanitarian action.</p>
+        <p class="mt-24">Nuhu Mufumba leads Nuhu Mufumba Foundation (NMF) with a commitment to serve vulnerable people through practical, faith-inspired humanitarian action.</p>
         <p class="muted"><em>Portrait photo and full biography are pending and will be added once verified.</em></p>
-        <div class="info-box" style="margin-top:18px;">
-          <h3 style="margin-bottom:8px;">Our guiding principle</h3>
+        <div class="info-box mt-24">
+          <h3>Our guiding principle</h3>
           <p><em>"Assistance should be provided based on genuine need, human dignity and fairness, without unjust discrimination."</em></p>
         </div>
-        <div class="info-box" style="margin-top:16px;background:#fff;">
-          <h3 style="margin-bottom:8px;">Where we serve</h3>
+        <div class="info-box info-box-gold mt-24">
+          <h3>Where we serve</h3>
           <p><strong>Mbale, Uganda</strong> — serving rural communities throughout the Elgon sub-region with compassion, service, and sustainable support.</p>
         </div>
-        <div class="info-box" style="margin-top:16px;background:#fff;">
-          <h3 style="margin-bottom:8px;">Registration status</h3>
+        <div class="info-box info-box-gold mt-24">
+          <h3>Registration status</h3>
           <p><strong>Applied — registration pending (Uganda).</strong> Please contact Nuhu Mufumba directly to verify official channels before giving.</p>
         </div>
       </div>
@@ -173,9 +179,9 @@
       <h2>Committed to trust and transparency</h2>
     </div>
     <div class="grid-3">
-      <div class="value-card"><h3>Responsible stewardship</h3><p>We are committed to handling donations and resources with honesty, care, and accountability.</p></div>
-      <div class="value-card"><h3>Community-centred action</h3><p>We listen to real community needs and prioritise support that protects dignity and creates lasting benefit.</p></div>
-      <div class="value-card"><h3>Transparent communication</h3><p>We aim to share our activities, updates, and progress openly through our website and social channels.</p></div>
+      <div class="value-card reveal"><h3>Responsible stewardship</h3><p>We are committed to handling donations and resources with honesty, care, and accountability.</p></div>
+      <div class="value-card reveal"><h3>Community-centred action</h3><p>We listen to real community needs and prioritise support that protects dignity and creates lasting benefit.</p></div>
+      <div class="value-card reveal"><h3>Transparent communication</h3><p>We aim to share our activities, updates, and progress openly through our website and social channels.</p></div>
     </div>
   </div>
 </section>
@@ -195,7 +201,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="active" href="/">Home</a>
       <a class="" href="/about/">About</a>
       <a class="" href="/programs/">Programs</a>
@@ -39,11 +45,9 @@
 </header>
 <main>
 
-<section class="hero hero-photo">
-  <div class="hero-bg" style="background-image:linear-gradient(100deg, rgba(17,45,32,.88) 0%, rgba(23,56,40,.72) 45%, rgba(23,56,40,.35) 100%), url('/assets/images/gallery/clean-water.jpg');"></div>
-  <div class="hero-pattern"></div>
+<section class="hero">
   <div class="container hero-layout">
-    <div class="hero-content">
+    <div class="hero-content reveal">
       <span class="eyebrow">Islamic Charitable &amp; Humanitarian Foundation</span>
       <h1>Serving Rural Communities Across the Elgon Sub-Region</h1>
       <p>A community-centred Islamic humanitarian foundation committed to dignity, compassion and sustainable support for vulnerable families.</p>
@@ -57,33 +61,34 @@
         <div class="hero-stat"><strong>Community-Centred</strong><span>Support that restores dignity</span></div>
       </div>
     </div>
-    <div class="hero-visual" aria-label="Community outreach photos">
-      <div class="hero-photo-card">
-        <img src="/assets/images/gallery/clean-water-2.webp" alt="Clean water outreach in the Elgon sub-region" loading="eager" fetchpriority="high">
-      </div>
-      <div class="hero-photo-card hero-photo-card-small">
-        <img src="/assets/images/gallery/education.png" alt="Children and education support in the community" loading="lazy">
-      </div>
+    <div class="hero-visual reveal">
+      <figure class="hero-photo-card">
+        <img src="/assets/images/gallery/clean-water-2.webp" alt="Clean water outreach in the Elgon sub-region" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+        <figcaption>Clean water outreach in the Elgon sub-region</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container split">
-    <div class="split-media">
+    <div class="split-media reveal">
       <figure class="photo-frame">
-        <img src="/assets/images/gallery/clean-water.jpg" alt="Community clean water access support in the Elgon sub-region" loading="lazy">
+        <picture>
+          <source srcset="/assets/images/gallery/clean-water.webp" type="image/webp">
+          <img src="/assets/images/gallery/clean-water.jpg" alt="Community clean water access support in the Elgon sub-region" width="960" height="1280" loading="lazy" decoding="async">
+        </picture>
         <figcaption class="photo-caption">Community outreach in Mbale and the Elgon sub-region.</figcaption>
       </figure>
     </div>
-    <div class="split-content">
+    <div class="split-content reveal">
       <span class="eyebrow">Welcome to Nuhu Mufumba Foundation</span>
       <h2>Compassion in action for those who need it most.</h2>
       <p class="lead">Nuhu Mufumba Foundation began in March 2026 in Mbale, Uganda, with a simple but urgent mission: to feed starving children and provide safe water to vulnerable communities. From these first acts of service, the Foundation has grown into a community-centred Islamic humanitarian initiative committed to dignity, compassion, and lasting support for those most in need.</p>
       <p>We are guided by Islamic values of mercy, service, and responsibility to one another. Our work focuses on practical support that meets urgent needs while helping families and communities build a stronger future.</p>
-      <div class="mt-24">
+      <div class="mt-24 hero-actions">
         <a class="btn btn-primary" href="/about/">About Us</a>
-        <a class="btn btn-outline" href="/contact/" style="margin-left:10px;">Contact Us</a>
+        <a class="btn btn-outline" href="/contact/">Contact Us</a>
       </div>
     </div>
   </div>
@@ -91,58 +96,58 @@
 
 <section class="section section-soft">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Our Programs</span>
       <h2>How we serve communities</h2>
       <p class="lead">Our work is organised around key program areas that respond to real needs and create lasting, positive change.</p>
     </div>
     <div class="grid-3">
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">💧</div>
             <h3>Water, Sanitation &amp; Hygiene</h3>
             <p>Clean drinking water access, boreholes, sanitation and hygiene support for rural communities.</p>
-            <a href="/programs/#water" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#water">Learn more →</a>
           </div>
         </div>
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">🍲</div>
             <h3>Food Security &amp; Humanitarian Relief</h3>
             <p>Food support, emergency relief and seasonal assistance for struggling households.</p>
-            <a href="/programs/#food" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#food">Learn more →</a>
           </div>
         </div>
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">🎓</div>
             <h3>Children, Education &amp; Family Support</h3>
             <p>Support for orphans and vulnerable children through education, care and family welfare.</p>
-            <a href="/programs/#education" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#education">Learn more →</a>
           </div>
         </div>
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">🏥</div>
             <h3>Healthcare &amp; Community Wellbeing</h3>
             <p>Medical outreach, health awareness and support for vulnerable individuals and families.</p>
-            <a href="/programs/#health" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#health">Learn more →</a>
           </div>
         </div>
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">🕌</div>
             <h3>Faith, Worship &amp; Religious Education</h3>
             <p>Mosque support, madrasa and Quran initiatives, and Islamic charitable giving programs.</p>
-            <a href="/programs/#faith" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#faith">Learn more →</a>
           </div>
         </div>
-              <div class="card">
+              <div class="card reveal">
           <div class="card-body">
             <div class="icon-circle">🌱</div>
             <h3>Livelihoods &amp; Community Empowerment</h3>
             <p>Skills, youth and women empowerment, and sustainable community initiatives for self-reliance.</p>
-            <a href="/programs/#livelihoods" style="font-weight:700;">Learn more →</a>
+            <a class="card-link" href="/programs/#livelihoods">Learn more →</a>
           </div>
         </div>
           </div>
@@ -152,33 +157,33 @@
 <section class="focus-band">
   <div class="container">
     <div class="focus-grid">
-      <div class="focus-item"><span class="f-icon">💧</span><h3>Safe Water</h3><p>Helping communities access clean and reliable water.</p></div>
-      <div class="focus-item"><span class="f-icon">🍞</span><h3>Food Support</h3><p>Responding to hunger with dignity and care.</p></div>
-      <div class="focus-item"><span class="f-icon">📚</span><h3>Education</h3><p>Supporting children and families to build a better future.</p></div>
-      <div class="focus-item"><span class="f-icon">🤝</span><h3>Community Care</h3><p>Serving vulnerable people through compassion and action.</p></div>
+      <div class="focus-item reveal"><span class="f-icon">💧</span><h3>Safe Water</h3><p>Helping communities access clean and reliable water.</p></div>
+      <div class="focus-item reveal"><span class="f-icon">🍞</span><h3>Food Support</h3><p>Responding to hunger with dignity and care.</p></div>
+      <div class="focus-item reveal"><span class="f-icon">📚</span><h3>Education</h3><p>Supporting children and families to build a better future.</p></div>
+      <div class="focus-item reveal"><span class="f-icon">🤝</span><h3>Community Care</h3><p>Serving vulnerable people through compassion and action.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Feeding Outreach</span>
       <h2>Community feeding in action</h2>
       <p class="lead">See moments from our community feeding outreach on Instagram.</p>
     </div>
     <div class="embed-grid">
-      <div class="embed-card">
+      <div class="embed-card reveal">
         <div class="video-embed">
-          <iframe src="https://www.instagram.com/reel/Dfhmxu6oETe/embed" title="NMF feeding outreach reel 1" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe src="https://www.instagram.com/reel/Dfhmxu6oETe/embed" title="NMF feeding outreach video 1" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
-        <p class="embed-fallback"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 1 on Instagram</a></p>
+        <p class="embed-fallback"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 1 on Instagram</a></p>
       </div>
-      <div class="embed-card">
+      <div class="embed-card reveal">
         <div class="video-embed">
-          <iframe src="https://www.instagram.com/reel/DfmkJARIjBS/embed" title="NMF feeding outreach reel 2" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe src="https://www.instagram.com/reel/DfmkJARIjBS/embed" title="NMF feeding outreach video 2" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
-        <p class="embed-fallback"><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 2 on Instagram</a></p>
+        <p class="embed-fallback"><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 2 on Instagram</a></p>
       </div>
     </div>
   </div>
@@ -186,15 +191,15 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Appeals</span>
       <h2>Support an urgent cause</h2>
       <p class="lead">Your contribution goes directly toward meaningful support for families and communities in Mbale, Uganda, and rural communities across the Elgon sub-region.</p>
     </div>
     <div class="grid-3">
-              <div class="card appeal-card"><div class="card-body"><span class="card-meta">Water</span><h3>Safe Water Access</h3><p>Help provide clean and safe water to rural communities in need.</p><div class="amount">Any amount makes a difference</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
-        <div class="card appeal-card"><div class="card-body"><span class="card-meta">Food Relief</span><h3>Feed a Starving Child</h3><p>Support food relief for children and families facing hunger.</p><div class="amount">Give with compassion</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
-        <div class="card appeal-card"><div class="card-body"><span class="card-meta">Education</span><h3>Orphan & Child Support</h3><p>Help vulnerable children access care, learning materials, and hope.</p><div class="amount">Sponsor support</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
+              <div class="card appeal-card reveal"><div class="card-body"><span class="card-meta">Water</span><h3>Safe Water Access</h3><p>Help provide clean and safe water to rural communities in need.</p><div class="amount">Any amount makes a difference</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
+        <div class="card appeal-card reveal"><div class="card-body"><span class="card-meta">Food Relief</span><h3>Feed a Starving Child</h3><p>Support food relief for children and families facing hunger.</p><div class="amount">Give with compassion</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
+        <div class="card appeal-card reveal"><div class="card-body"><span class="card-meta">Education</span><h3>Orphan & Child Support</h3><p>Help vulnerable children access care, learning materials, and hope.</p><div class="amount">Sponsor support</div><div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/">Donate</a></div></div></div>
           </div>
     <div class="center mt-24"><a class="btn btn-outline" href="/appeals/">View All Appeals</a></div>
   </div>
@@ -202,14 +207,14 @@
 
 <section class="section section-gold">
   <div class="container split">
-    <div class="split-content">
+    <div class="split-content reveal">
       <span class="eyebrow">A Message from Our Founder</span>
       <h2>Service to humanity is at the heart of our work.</h2>
       <p class="lead">Nuhu Mufumba Foundation began in March 2026 in Mbale, Uganda, to answer a real and urgent need across the Elgon sub-region. What started with feeding hungry children and supporting access to safe water continues as a commitment to serve with sincerity, compassion, and responsibility. Registration is currently applied and pending in Uganda.</p>
       <p>We welcome partners, donors, and community members to join us in building hope and improving lives.</p>
       <p><strong>Nuhu Mufumba</strong><br><span class="muted">Founder &amp; Managing Director</span></p>
     </div>
-    <div class="split-media">
+    <div class="split-media reveal">
       <div class="media-placeholder founder-card">
         <div class="ph-inner">
           <div class="monogram monogram-lg" aria-hidden="true">NM</div>
@@ -225,7 +230,7 @@
 
 <section class="cta-banner">
   <div class="container">
-    <span class="eyebrow" style="color:#f0d88a;">Make a Difference</span>
+    <span class="eyebrow">Make a Difference</span>
     <h2>Your support can change a life today.</h2>
     <p>Join Nuhu Mufumba Foundation in feeding hungry children, providing safe water, and supporting vulnerable families across the Elgon sub-region of Uganda.</p>
     <div class="cta-actions">
@@ -239,7 +244,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

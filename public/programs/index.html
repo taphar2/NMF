@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="" href="/">Home</a>
       <a class="" href="/about/">About</a>
       <a class="active" href="/programs/">Programs</a>
@@ -50,13 +56,13 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">What We Do</span>
       <h2>Six areas of service</h2>
       <p class="lead">Each program reflects our commitment to compassion, dignity, and sustainable community wellbeing.</p>
     </div>
 
-          <div class="program-block" id="water">
+          <div class="program-block reveal" id="water">
         <div class="program-media">
           <div class="program-media-grid">
             <img src="/assets/images/gallery/clean-water.jpg" alt="Clean water program photo" loading="lazy">
@@ -74,7 +80,7 @@
           </div>
         </div>
       </div>
-          <div class="program-block" id="food">
+          <div class="program-block reveal" id="food">
         <div class="program-media">
           <div class="media-placeholder program-placeholder" role="img" aria-label="Food Security &amp; Humanitarian Relief">
             <div class="ph-inner">
@@ -99,26 +105,29 @@
         <div class="section-head left">
           <span class="eyebrow">Feeding Outreach</span>
           <h2>Community feeding in action</h2>
-          <p class="lead">Watch our community feeding outreach reels on Instagram.</p>
+          <p class="lead">Watch our community feeding outreach videos on Instagram.</p>
         </div>
         <div class="embed-grid">
-          <div class="embed-card">
+          <div class="embed-card reveal">
             <div class="video-embed">
-              <iframe src="https://www.instagram.com/reel/Dfhmxu6oETe/embed" title="NMF feeding outreach reel 1" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe src="https://www.instagram.com/reel/Dfhmxu6oETe/embed" title="NMF feeding outreach video 1" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
-            <p class="embed-fallback"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 1 on Instagram</a></p>
+            <p class="embed-fallback"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 1 on Instagram</a></p>
           </div>
-          <div class="embed-card">
+          <div class="embed-card reveal">
             <div class="video-embed">
-              <iframe src="https://www.instagram.com/reel/DfmkJARIjBS/embed" title="NMF feeding outreach reel 2" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe src="https://www.instagram.com/reel/DfmkJARIjBS/embed" title="NMF feeding outreach video 2" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
-            <p class="embed-fallback"><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 2 on Instagram</a></p>
+            <p class="embed-fallback"><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 2 on Instagram</a></p>
           </div>
         </div>
       </div>
-          <div class="program-block" id="education">
+          <div class="program-block reveal" id="education">
         <div class="program-media">
-          <img src="/assets/images/gallery/education.png" alt="Education program photo" loading="lazy">
+          <picture>
+            <source srcset="/assets/images/gallery/education.webp" type="image/webp">
+            <img src="/assets/images/gallery/education.png" alt="Education program photo" width="1200" height="1600" loading="lazy" decoding="async">
+          </picture>
         </div>
         <div class="program-content">
           <span class="program-num">Program 03</span>
@@ -131,7 +140,7 @@
           </div>
         </div>
       </div>
-          <div class="program-block" id="health">
+          <div class="program-block reveal" id="health">
         <div class="program-media">
           <div class="media-placeholder program-placeholder" role="img" aria-label="Healthcare &amp; Community Wellbeing">
             <div class="ph-inner">
@@ -151,7 +160,7 @@
           </div>
         </div>
       </div>
-          <div class="program-block" id="faith">
+          <div class="program-block reveal" id="faith">
         <div class="program-media">
           <div class="media-placeholder program-placeholder" role="img" aria-label="Faith, Worship &amp; Religious Education">
             <div class="ph-inner">
@@ -171,7 +180,7 @@
           </div>
         </div>
       </div>
-          <div class="program-block" id="livelihoods">
+          <div class="program-block reveal" id="livelihoods">
         <div class="program-media">
           <div class="media-placeholder program-placeholder" role="img" aria-label="Livelihoods &amp; Community Empowerment">
             <div class="ph-inner">
@@ -209,7 +218,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

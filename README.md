@@ -24,18 +24,16 @@ The site is plain HTML, CSS and JavaScript. There is no PHP, no database, no cPa
 
 ## Contact form
 
-The contact form posts JSON to `/api/contact`, served by `functions/api/contact.js`. Nothing is stored in this repository.
+The contact form posts directly from the browser to **Web3Forms** (configured in `public/assets/js/forms.js`). This is used because Web3Forms free keys do not allow server-side posting from Cloudflare Pages Functions.
 
-| Variable | Purpose |
-| --- | --- |
-| `FORMS_PROVIDER` | `web3forms` (default), `formspree`, or `custom` |
-| `FORMS_ENDPOINT` | Provider/webhook URL. Defaults to Web3Forms' submit URL when that provider is used. |
-| `FORMS_ACCESS_KEY` | Web3Forms access key, Formspree token, or webhook bearer token. |
-| `CONTACT_TO_EMAIL` | Address shown to visitors if the form is not configured; included in custom webhook payloads. |
+To enable it:
+1. Create/confirm a Web3Forms access key for `nuhumf01@gmail.com`.
+2. In `public/assets/js/forms.js`, set `WEB3FORMS_ACCESS_KEY` to that key.
+3. Push/deploy. The key is a **public client-side form key** (visible in browser source/network), so do not treat it as a secret.
 
-Without variables set, `/api/contact` returns a clear "not configured" message and the form shows an email fallback. No live keys are committed.
+The form includes client-side validation, a honeypot field, and an email fallback message if sending fails.
 
-`functions/api/contact.js` validates name, message and email length/format and includes a hidden honeypot field.
+`functions/api/contact.js` remains in the repo as an optional server-side endpoint for providers that support server-side posting (e.g. Formspree/custom webhook) if you switch later. It is not used by the current Web3Forms client-side setup.
 
 ## Edit content (no CMS)
 

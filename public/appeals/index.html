@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="" href="/">Home</a>
       <a class="" href="/about/">About</a>
       <a class="" href="/programs/">Programs</a>
@@ -50,17 +56,17 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Current Appeals</span>
       <h2>Your generosity creates real change</h2>
       <p class="lead">Every contribution, large or small, helps us serve with compassion and accountability. Appeal amounts can be adjusted as needs evolve.</p>
         <div class="alert alert-info">Appeal amounts are indicative estimates, not confirmed prices or impact guarantees. Please confirm current needs and figures with NMF before giving.</div>
     </div>
 
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Safe Water</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Safe Water</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Safe Water</span></div>
                             <div class="card-body">
                 <span class="card-meta">Safe Water</span>
@@ -69,7 +75,7 @@
                 <div class="amount">From UGX 5,000,000</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Water+Well+Construction">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Safe Water</span></div>
                             <div class="card-body">
                 <span class="card-meta">Safe Water</span>
@@ -78,7 +84,7 @@
                 <div class="amount">From UGX 1,500,000</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Water+Well+Repair">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Safe Water</span></div>
                             <div class="card-body">
                 <span class="card-meta">Safe Water</span>
@@ -89,10 +95,10 @@
             </div>
                   </div>
       </div>
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Food Relief</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Food Relief</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Food Relief</span></div>
                             <div class="card-body">
                 <span class="card-meta">Food Relief</span>
@@ -101,7 +107,7 @@
                 <div class="amount">Indicative cost — confirm with NMF</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Feed+a+Starving+Child">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Food Relief</span></div>
                             <div class="card-body">
                 <span class="card-meta">Food Relief</span>
@@ -110,7 +116,7 @@
                 <div class="amount">UGX 150,000 per family pack</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Family+Food+Pack">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Food Relief</span></div>
                             <div class="card-body">
                 <span class="card-meta">Food Relief</span>
@@ -121,10 +127,10 @@
             </div>
                   </div>
       </div>
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Children &amp; Education</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Children &amp; Education</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Children &amp; Education</span></div>
                             <div class="card-body">
                 <span class="card-meta">Children &amp; Education</span>
@@ -133,7 +139,7 @@
                 <div class="amount">UGX 200,000 monthly support</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Orphan+Support">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Children &amp; Education</span></div>
                             <div class="card-body">
                 <span class="card-meta">Children &amp; Education</span>
@@ -144,10 +150,10 @@
             </div>
                   </div>
       </div>
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Faith &amp; Worship</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Faith &amp; Worship</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Faith &amp; Worship</span></div>
                             <div class="card-body">
                 <span class="card-meta">Faith &amp; Worship</span>
@@ -156,7 +162,7 @@
                 <div class="amount">Any amount</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Mosque+Construction+Support">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Faith &amp; Worship</span></div>
                             <div class="card-body">
                 <span class="card-meta">Faith &amp; Worship</span>
@@ -165,7 +171,7 @@
                 <div class="amount">Any amount</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Mosque+Renovation">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Faith &amp; Worship</span></div>
                             <div class="card-body">
                 <span class="card-meta">Faith &amp; Worship</span>
@@ -176,10 +182,10 @@
             </div>
                   </div>
       </div>
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Islamic Giving</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Islamic Giving</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Islamic Giving</span></div>
                             <div class="card-body">
                 <span class="card-meta">Islamic Giving</span>
@@ -188,7 +194,7 @@
                 <div class="amount">Any amount</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Zakat">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Islamic Giving</span></div>
                             <div class="card-body">
                 <span class="card-meta">Islamic Giving</span>
@@ -197,7 +203,7 @@
                 <div class="amount">Any amount</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Sadaqah">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Islamic Giving</span></div>
                             <div class="card-body">
                 <span class="card-meta">Islamic Giving</span>
@@ -208,10 +214,10 @@
             </div>
                   </div>
       </div>
-          <div style="margin-bottom:42px;">
-        <h2 style="margin-bottom:18px;font-size:1.7rem;">Health &amp; Wellbeing</h2>
+          <div class="appeal-group">
+        <h2 class="appeal-group-title">Health &amp; Wellbeing</h2>
         <div class="grid-3">
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Health &amp; Wellbeing</span></div>
                             <div class="card-body">
                 <span class="card-meta">Health &amp; Wellbeing</span>
@@ -220,7 +226,7 @@
                 <div class="amount">Any amount</div>                <div class="card-footer"><a class="btn btn-primary btn-sm" href="/donate/?appeal=Medical+Support">Donate</a></div>
               </div>
             </div>
-                      <div class="card appeal-card">
+                      <div class="card appeal-card reveal">
                               <div class="card-img placeholder"><span>Health &amp; Wellbeing</span></div>
                             <div class="card-body">
                 <span class="card-meta">Health &amp; Wellbeing</span>
@@ -249,7 +255,10 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

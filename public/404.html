@@ -18,14 +18,20 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="brand-logo" width="120" height="120">
+      </picture>
       <span class="brand-text">
         <span class="brand-name">Nuhu Mufumba Foundation</span>
         <span class="brand-tagline">Humanity Through Service.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" id="nav-toggle" type="button">☰</button>
-    <nav class="main-nav">
+    <div class="header-actions">
+      <a class="btn btn-primary header-donate" href="/donate/">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle" type="button">☰</button>
+    </div>
+    <nav class="main-nav" id="main-nav">
       <a class="active" href="/">Home</a>
       <a class="" href="/about/">About</a>
       <a class="" href="/programs/">Programs</a>
@@ -38,12 +44,29 @@
   </div>
 </header>
 <main>
-<section class="page-hero"><div class="container"><span class="eyebrow">Page not found</span><h1>That page could not be found.</h1><p>The page may have moved. You can return to the home page or browse our programmes.</p></div></section><section class="section"><div class="container"><a class="btn btn-primary" href="/">Home</a> <a class="btn btn-outline" href="/programs/" style="margin-left:10px;">Our Programs</a></div></section>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Page not found</span>
+    <h1>That page could not be found.</h1>
+    <p>The page may have moved. You can return to the home page or browse our programmes.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-outline" href="/programs/">Our Programs</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-about">
-      <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo">
+      <picture>
+        <source srcset="/assets/images/logo.webp" type="image/webp">
+        <img src="/assets/images/logo.jpg" alt="Nuhu Mufumba Foundation logo" class="footer-logo" width="120" height="120" loading="lazy">
+      </picture>
       <h3>Nuhu Mufumba Foundation</h3>
       <p class="footer-tagline">Humanity Through Service.</p>
       <p>Nuhu Mufumba Foundation (NMF) is a community-centred Islamic humanitarian initiative based in Mbale, Uganda, serving rural communities across the Elgon sub-region. Registration is applied and currently pending in Uganda.</p>

@@ -1,6 +1,10 @@
 // Client-side form states for the static NMF site.
-// The contact form posts JSON to /api/contact, a Cloudflare Pages Function.
+// Contact form posts directly to Web3Forms from the browser (Web3Forms free keys do not allow server-side posting from Cloudflare Functions).
+// Set the public Web3Forms access key below (dashboard: web3forms.com). This key is intentionally public/client-side.
 (function () {
+  var WEB3FORMS_ACCESS_KEY = ''; // Paste the public Web3Forms access key for nuhumf01@gmail.com here.
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
   const form = document.getElementById('contact-form');
   if (form) {
     const status = document.getElementById('form-status');
@@ -20,6 +24,9 @@
       const name = (data.name || '').trim();
       const message = (data.message || '').trim();
       const email = (data.email || '').trim();
+      const phone = (data.phone || '').trim();
+      const subject = (data.subject || '').trim();
+      const website = (data.website || '').trim();
 
       if (!name || !message) {
         show('Please enter your name and message.', 'error');
@@ -30,23 +37,39 @@
         return;
       }
 
+      const mail = document.querySelector('.footer-contact a[href^="mailto:"]');
+      const direct = mail && mail.getAttribute('href') ? ' You can email us directly instead.' : '';
+      if (!WEB3FORMS_ACCESS_KEY) {
+        show('The contact form is not configured yet.' + direct, 'error');
+        return;
+      }
+
       button.disabled = true;
       show('Sending your message…', 'info');
       try {
-        const response = await fetch('/api/contact', {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, phone: data.phone || '', subject: data.subject || '', message, website: data.website || '' })
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: name,
+            email: email,
+            phone: phone,
+            subject: subject || 'Website enquiry',
+            message: message,
+            from: name,
+            botcheck: website
+          })
         });
         let result = {};
         try { result = await response.json(); } catch (e) { /* non-JSON response */ }
-        if (!response.ok) throw new Error(result.message || 'Your message could not be sent right now.');
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || 'Your message could not be sent right now. Please try again later.');
+        }
         form.reset();
-        show(result.message || 'Thank you. Your message has been received.', 'success');
+        show('Thank you. Your message has been received. We will get back to you soon.', 'success');
       } catch (err) {
-        const mail = document.querySelector('.footer-contact a[href^="mailto:"]');
-        const direct = mail && mail.getAttribute('href') ? ' You can email us directly instead.' : '';
-        show((err && err.message ? err.message : 'Your message could not be sent.') + direct, 'error');
+        show((err && err.message ? err.message : 'Your message could not be sent right now. Please try again later.') + direct, 'error');
       } finally {
         button.disabled = false;
       }
