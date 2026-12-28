@@ -47,19 +47,16 @@
       button.disabled = true;
       show('Sending your message…', 'info');
       try {
+        // Web3Forms expects multipart FormData from the browser (no manual Content-Type).
+        const body = new FormData(form);
+        body.set('access_key', WEB3FORMS_ACCESS_KEY);
+        body.set('subject', subject || 'Website enquiry');
+        body.set('from', name);
+        body.set('botcheck', website);
         const response = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            name: name,
-            email: email,
-            phone: phone,
-            subject: subject || 'Website enquiry',
-            message: message,
-            from: name,
-            botcheck: website
-          })
+          headers: { Accept: 'application/json' },
+          body: body
         });
         let result = {};
         try { result = await response.json(); } catch (e) { /* non-JSON response */ }
