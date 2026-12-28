@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Merriweather:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -54,6 +54,16 @@
   </div>
 </section>
 
+<section class="trust-strip" aria-label="Trust and status">
+  <div class="container trust-strip-inner">
+    <ul class="trust-facts">
+      <li>Mbale &amp; Rural Elgon</li>
+      <li><span class="status-dot" aria-hidden="true"></span>Applied — registration pending (Uganda)</li>
+      <li>Direct Founder Verification</li>
+    </ul>
+    <button type="button" class="verify-trigger" data-verify-open>Verify Before Giving</button>
+  </div>
+</section>
 <section class="section">
   <div class="container split">
     <div class="split-content">
@@ -145,16 +155,16 @@
     </div>
     <div class="split-media">
       <div class="content-card reveal">
-        <span class="eyebrow">Founder</span>
+        <span class="eyebrow">Leadership</span>
         <div class="founder-head">
-          <div class="monogram" aria-hidden="true">NM</div>
+          <div class="nm-seal" aria-hidden="true">NM</div>
           <div>
             <h3 class="mb-0">Nuhu Mufumba</h3>
             <p class="muted mb-0">Founder &amp; Managing Director</p>
           </div>
         </div>
         <p class="mt-24">Nuhu Mufumba leads Nuhu Mufumba Foundation (NMF) with a commitment to serve vulnerable people through practical, faith-inspired humanitarian action.</p>
-        <p class="muted"><em>Portrait photo and full biography are pending and will be added once verified.</em></p>
+        <p class="nm-seal-caption"><em>NM monogram seal — portrait photo and full biography pending verification.</em></p>
         <div class="info-box mt-24">
           <h3>Our guiding principle</h3>
           <p><em>"Assistance should be provided based on genuine need, human dignity and fairness, without unjust discrimination."</em></p>
@@ -234,6 +244,7 @@
         <a class="social-link" href="https://www.instagram.com/nuhu_mufumba/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61576488394929" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
       </div>
+      <button type="button" class="verify-trigger mt-24" data-verify-open>Verify Before Giving</button>
     </div>
     <div class="footer-col">
       <h4>Support Our Work</h4>
@@ -245,11 +256,15 @@
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p>&copy; 2026 Nuhu Mufumba Foundation. All rights reserved.</p>
-      <p class="footer-draft">Registration applied — pending in Uganda. Please verify official channels before giving.</p>
+      <p class="footer-draft">Applied — registration pending (Uganda). Please verify official channels before giving.</p>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/main.js?v=3"></script>
 <script src="/assets/js/forms.js?v=3"></script>
+<div class="mobile-action-bar" aria-label="Quick giving actions">
+  <a class="btn btn-primary" href="https://gofund.me/f3449f47e" target="_blank" rel="noopener noreferrer">GoFundMe</a>
+  <a class="btn btn-outline" href="https://wa.me/256763367661?text=Hello%20Nuhu%20Mufumba%20Foundation%2C%20I%20would%20like%20to%20coordinate%20a%20contribution%20and%20verify%20official%20giving%20details." target="_blank" rel="noopener noreferrer">Verify via WhatsApp</a>
+</div>
 </body>
 </html>

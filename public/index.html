@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Merriweather:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -52,8 +52,8 @@
       <h1>Serving Rural Communities Across the Elgon Sub-Region</h1>
       <p>A community-centred Islamic humanitarian foundation committed to dignity, compassion and sustainable support for vulnerable families.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/donate/">Donate Now</a>
-        <a class="btn btn-outline" href="/programs/">Our Programs</a>
+        <a class="btn btn-primary" href="https://gofund.me/f3449f47e" target="_blank" rel="noopener noreferrer">Donate on GoFundMe</a>
+        <a class="btn btn-outline" href="https://wa.me/256763367661?text=Hello%20Nuhu%20Mufumba%20Foundation%2C%20I%20would%20like%20to%20coordinate%20a%20contribution%20and%20verify%20official%20giving%20details." target="_blank" rel="noopener noreferrer">Verify via WhatsApp</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><strong>Our story began in March 2026</strong><span>Rooted in Mbale, Uganda</span></div>
@@ -70,6 +70,16 @@
   </div>
 </section>
 
+<section class="trust-strip" aria-label="Trust and status">
+  <div class="container trust-strip-inner">
+    <ul class="trust-facts">
+      <li>Mbale &amp; Rural Elgon</li>
+      <li><span class="status-dot" aria-hidden="true"></span>Applied — registration pending (Uganda)</li>
+      <li>Direct Founder Verification</li>
+    </ul>
+    <button type="button" class="verify-trigger" data-verify-open>Verify Before Giving</button>
+  </div>
+</section>
 <section class="section">
   <div class="container split">
     <div class="split-media reveal">
@@ -101,53 +111,87 @@
       <h2>How we serve communities</h2>
       <p class="lead">Our work is organised around key program areas that respond to real needs and create lasting, positive change.</p>
     </div>
-    <div class="grid-3">
-              <div class="card reveal">
+    <div class="explorer-filters" role="group" aria-label="Filter programme pillars">
+      <button type="button" class="filter-btn" data-explorer-filter="all" aria-pressed="true">All Pillars</button>
+      <button type="button" class="filter-btn" data-explorer-filter="emergency" aria-pressed="false">Emergency Relief</button>
+      <button type="button" class="filter-btn" data-explorer-filter="feeding" aria-pressed="false">Feeding</button>
+      <button type="button" class="filter-btn" data-explorer-filter="water" aria-pressed="false">Clean Water</button>
+      <button type="button" class="filter-btn" data-explorer-filter="education" aria-pressed="false">Education</button>
+      <button type="button" class="filter-btn" data-explorer-filter="health" aria-pressed="false">Health</button>
+      <button type="button" class="filter-btn" data-explorer-filter="livelihoods" aria-pressed="false">Livelihoods</button>
+      <button type="button" class="filter-btn" data-explorer-filter="faith" aria-pressed="false">Faith</button>
+    </div>
+    <div class="explorer-grid">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="water emergency">
           <div class="card-body">
             <div class="icon-circle">💧</div>
             <h3>Water, Sanitation &amp; Hygiene</h3>
             <p>Clean drinking water access, boreholes, sanitation and hygiene support for rural communities.</p>
-            <a class="card-link" href="/programs/#water">Learn more →</a>
+            <div class="explorer-details" id="detail-water">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <div class="explorer-media"><img src="/assets/images/gallery/clean-water.jpg" alt="Clean water outreach in rural Elgon" width="1200" height="800" loading="lazy" decoding="async"></div><a class="card-link" href="/programs/#water">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-water">Explore this pillar</button>
           </div>
         </div>
-              <div class="card reveal">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="feeding emergency">
           <div class="card-body">
             <div class="icon-circle">🍲</div>
             <h3>Food Security &amp; Humanitarian Relief</h3>
             <p>Food support, emergency relief and seasonal assistance for struggling households.</p>
-            <a class="card-link" href="/programs/#food">Learn more →</a>
+            <div class="explorer-details" id="detail-feeding">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <p class="small-note"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 1 on Instagram →</a></p><a class="card-link" href="/programs/#food">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-feeding">Explore this pillar</button>
           </div>
         </div>
-              <div class="card reveal">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="education emergency">
           <div class="card-body">
             <div class="icon-circle">🎓</div>
             <h3>Children, Education &amp; Family Support</h3>
             <p>Support for orphans and vulnerable children through education, care and family welfare.</p>
-            <a class="card-link" href="/programs/#education">Learn more →</a>
+            <div class="explorer-details" id="detail-education">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <div class="explorer-media"><picture><source srcset="/assets/images/gallery/education.webp" type="image/webp"><img src="/assets/images/gallery/education.png" alt="Children and education support" width="1200" height="1600" loading="lazy" decoding="async"></picture></div><a class="card-link" href="/programs/#education">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-education">Explore this pillar</button>
           </div>
         </div>
-              <div class="card reveal">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="health emergency">
           <div class="card-body">
             <div class="icon-circle">🏥</div>
             <h3>Healthcare &amp; Community Wellbeing</h3>
             <p>Medical outreach, health awareness and support for vulnerable individuals and families.</p>
-            <a class="card-link" href="/programs/#health">Learn more →</a>
+            <div class="explorer-details" id="detail-health">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <a class="card-link" href="/programs/#health">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-health">Explore this pillar</button>
           </div>
         </div>
-              <div class="card reveal">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="faith">
           <div class="card-body">
             <div class="icon-circle">🕌</div>
             <h3>Faith, Worship &amp; Religious Education</h3>
             <p>Mosque support, madrasa and Quran initiatives, and Islamic charitable giving programs.</p>
-            <a class="card-link" href="/programs/#faith">Learn more →</a>
+            <div class="explorer-details" id="detail-faith">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <a class="card-link" href="/programs/#faith">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-faith">Explore this pillar</button>
           </div>
         </div>
-              <div class="card reveal">
+              <div class="card explorer-card reveal" data-explorer-card data-pillars="livelihoods">
           <div class="card-body">
             <div class="icon-circle">🌱</div>
             <h3>Livelihoods &amp; Community Empowerment</h3>
             <p>Skills, youth and women empowerment, and sustainable community initiatives for self-reliance.</p>
-            <a class="card-link" href="/programs/#livelihoods">Learn more →</a>
+            <div class="explorer-details" id="detail-livelihoods">
+              <p class="small-note">Regional context: serving rural communities in Mbale and throughout the Elgon sub-region of Uganda.</p>
+              <a class="card-link" href="/programs/#livelihoods">Learn more →</a>
+            </div>
+            <button type="button" class="explorer-toggle" data-explorer-toggle aria-expanded="false" aria-controls="detail-livelihoods">Explore this pillar</button>
           </div>
         </div>
           </div>
@@ -172,19 +216,17 @@
       <h2>Community feeding in action</h2>
       <p class="lead">See moments from our community feeding outreach on Instagram.</p>
     </div>
-    <div class="embed-grid">
-      <div class="embed-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.instagram.com/reel/Dfhmxu6oETe/embed" title="NMF feeding outreach video 1" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="ig-grid">
+      <div class="ig-embed reveal">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dfhmxu6oETe/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+            <p><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 1 on Instagram</a></p>
+          </blockquote>
         </div>
-        <p class="embed-fallback"><a href="https://www.instagram.com/reel/Dfhmxu6oETe/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 1 on Instagram</a></p>
-      </div>
-      <div class="embed-card reveal">
-        <div class="video-embed">
-          <iframe src="https://www.instagram.com/reel/DfmkJARIjBS/embed" title="NMF feeding outreach video 2" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div class="ig-embed reveal">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfmkJARIjBS/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+            <p><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel 2 on Instagram</a></p>
+          </blockquote>
         </div>
-        <p class="embed-fallback"><a href="https://www.instagram.com/reel/DfmkJARIjBS/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Video 2 on Instagram</a></p>
-      </div>
     </div>
   </div>
 </section>
@@ -217,10 +259,10 @@
     <div class="split-media reveal">
       <div class="media-placeholder founder-card">
         <div class="ph-inner">
-          <div class="monogram monogram-lg" aria-hidden="true">NM</div>
+          <div class="nm-seal nm-seal-lg" aria-hidden="true">NM</div>
           <h3>Nuhu Mufumba</h3>
           <p class="muted">Founder &amp; Managing Director</p>
-          <p class="small-note">Portrait photo and full biography pending verification.</p>
+          <p class="nm-seal-caption">NM monogram seal — portrait photo and full biography pending verification.</p>
         </div>
       </div>
     </div>
@@ -277,6 +319,7 @@
         <a class="social-link" href="https://www.instagram.com/nuhu_mufumba/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61576488394929" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
       </div>
+      <button type="button" class="verify-trigger mt-24" data-verify-open>Verify Before Giving</button>
     </div>
     <div class="footer-col">
       <h4>Support Our Work</h4>
@@ -288,11 +331,16 @@
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p>&copy; 2026 Nuhu Mufumba Foundation. All rights reserved.</p>
-      <p class="footer-draft">Registration applied — pending in Uganda. Please verify official channels before giving.</p>
+      <p class="footer-draft">Applied — registration pending (Uganda). Please verify official channels before giving.</p>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/main.js?v=3"></script>
 <script src="/assets/js/forms.js?v=3"></script>
+<div class="mobile-action-bar" aria-label="Quick giving actions">
+  <a class="btn btn-primary" href="https://gofund.me/f3449f47e" target="_blank" rel="noopener noreferrer">GoFundMe</a>
+  <a class="btn btn-outline" href="https://wa.me/256763367661?text=Hello%20Nuhu%20Mufumba%20Foundation%2C%20I%20would%20like%20to%20coordinate%20a%20contribution%20and%20verify%20official%20giving%20details." target="_blank" rel="noopener noreferrer">Verify via WhatsApp</a>
+</div>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
