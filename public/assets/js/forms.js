@@ -2,7 +2,7 @@
 // Contact form posts directly to Web3Forms from the browser (Web3Forms free keys do not allow server-side posting from Cloudflare Functions).
 // Set the public Web3Forms access key below (dashboard: web3forms.com). This key is intentionally public/client-side.
 (function () {
-  var WEB3FORMS_ACCESS_KEY = ''; // Paste the public Web3Forms access key for nuhumf01@gmail.com here.
+  var WEB3FORMS_ACCESS_KEY = 'cb2082f0-12b2-4c54-8bc5-59309aad2ba3'; // Paste the public Web3Forms access key for nuhumf01@gmail.com here.
   var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
   const form = document.getElementById('contact-form');
