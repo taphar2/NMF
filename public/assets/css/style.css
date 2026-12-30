@@ -336,7 +336,7 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
 .filter-btn:hover { background: var(--green-soft); }
 .filter-btn[aria-pressed="true"] { background: var(--green); color: var(--white); border-color: var(--green); }
 .explorer-card { background: var(--white); border-radius: var(--radius); padding: var(--s-3); min-width: 0; }
-.explorer-card.is-hidden { display: none; }
+.explorer-card.is-hidden, .program-block.is-hidden { display: none; }
 .explorer-card .explorer-details[hidden] { display: none; }
 .explorer-toggle {
   margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 8px;

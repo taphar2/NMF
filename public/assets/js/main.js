@@ -319,6 +319,32 @@ function sharePage() {
   });
 })();
 
+// Programs: pillar filters and expandable program details
+(function () {
+  var filters = document.querySelectorAll('[data-explorer-filter]');
+  if (!filters.length) return;
+  var cards = document.querySelectorAll('[data-explorer-card]');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-explorer-filter');
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var pillars = (card.getAttribute('data-pillars') || '').split(/\s+/);
+        card.classList.toggle('is-hidden', key !== 'all' && pillars.indexOf(key) === -1);
+      });
+    });
+  });
+  document.querySelectorAll('[data-explorer-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
+    });
+  });
+})();
+
 // Gentle scroll reveals
 (function () {
   var items = document.querySelectorAll('.reveal');
