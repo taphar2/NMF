@@ -1,4 +1,4 @@
-// Nuhu Mufumba Foundation — client-side interactions (zero dependencies, no backend calls)
+// Nuhu Mufumba Foundation — client-side UI (zero dependencies, no backend calls)
 document.documentElement.classList.add('js');
 
 var reduceMotion = function () {
@@ -18,62 +18,306 @@ document.addEventListener('click', function (e) {
   }
 });
 
-// Sticky header condenses subtly on scroll
-var header = document.querySelector('.site-header');
-function syncHeader() {
-  if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+// Shared toast
+var toast = document.createElement('div');
+toast.className = 'toast';
+toast.setAttribute('role', 'status');
+toast.setAttribute('aria-live', 'polite');
+document.body.appendChild(toast);
+var toastTimer;
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
 }
-window.addEventListener('scroll', syncHeader, { passive: true });
-syncHeader();
 
-// Mobile navigation
-var navToggle = document.getElementById('nav-toggle');
-var mainNav = document.getElementById('main-nav');
-function setNav(open) {
-  document.body.classList.toggle('nav-open', open);
-  if (navToggle) {
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+function copyText(value) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(
+      function () { showToast('Copied: ' + value); },
+      function () { showToast('Copy unavailable — please copy manually.'); }
+    );
+  } else {
+    showToast('Copy unavailable — please copy manually.');
   }
 }
-if (navToggle && mainNav) {
-  navToggle.addEventListener('click', function () {
-    setNav(!document.body.classList.contains('nav-open'));
-  });
-  mainNav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setNav(false);
-  });
+
+// Full-screen mobile menu (X or Escape closes)
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('main-nav');
+  if (!toggle || !nav) return;
+
+  var menu = document.createElement('div');
+  menu.className = 'mobile-menu';
+  menu.id = 'mobile-menu';
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-modal', 'true');
+  menu.setAttribute('aria-label', 'Site menu');
+  menu.hidden = true;
+
+  var head = document.createElement('div');
+  head.className = 'mobile-menu-head';
+  head.innerHTML = '<span class="brand-name">Nuhu Mufumba Foundation</span>' +
+    '<button type="button" class="mobile-menu-close" aria-label="Close menu">×</button>';
+  var links = document.createElement('nav');
+  links.className = 'mobile-menu-links';
+  links.innerHTML = nav.innerHTML;
+  menu.appendChild(head);
+  menu.appendChild(links);
+  document.body.appendChild(menu);
+  toggle.setAttribute('aria-controls', 'mobile-menu');
+
+  var closeBtn = menu.querySelector('.mobile-menu-close');
+  var lastFocus = null;
+  function setMenu(open) {
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      lastFocus = document.activeElement;
+      closeBtn.focus();
+    } else if (lastFocus && lastFocus.focus) {
+      lastFocus.focus();
+    }
+  }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  closeBtn.addEventListener('click', function () { setMenu(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
-      setNav(false);
-      navToggle.focus();
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
+    if (e.key === 'Tab') {
+      var items = menu.querySelectorAll('a[href], button:not([disabled])');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1024 && !menu.hidden) setMenu(false); });
+})();
+
+// Floating translucent GoFundMe / WhatsApp buttons — only after the hero
+(function () {
+  var bar = document.getElementById('floating-actions');
+  var hero = document.querySelector('.hero, .page-hero');
+  if (!bar || !hero) return;
+  function update(visible) {
+    bar.classList.toggle('visible', visible);
+    document.body.classList.toggle('has-floating', visible);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { update(!entry.isIntersecting && entry.boundingClientRect.bottom < 0); });
+    }, { threshold: 0 });
+    io.observe(hero);
+  } else {
+    window.addEventListener('scroll', function () {
+      update(hero.getBoundingClientRect().bottom < 0);
+    }, { passive: true });
+  }
+})();
+
+// "Verify" bottom sheet — registration status, copy + toast, QR, links, share
+(function () {
+  var EMAIL = 'nuhumf01@gmail.com';
+  var PHONE_DISPLAY = '+256 763 367 661';
+  var PHONE_COPY = '+256763367661';
+  var WHATSAPP = 'https://wa.me/256763367661?text=Hello%20Nuhu%20Mufumba%20Foundation%2C%20I%20would%20like%20to%20coordinate%20a%20contribution%20and%20verify%20official%20giving%20details.';
+  var QR = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwa.me%2F256763367661';
+
+  var backdrop = document.createElement('div');
+  backdrop.className = 'sheet-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+
+  var sheet = document.createElement('aside');
+  sheet.className = 'verify-sheet';
+  sheet.id = 'verify-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'verify-sheet-title');
+  sheet.setAttribute('aria-hidden', 'true');
+  sheet.innerHTML =
+    '<div class="sheet-head"><h2 id="verify-sheet-title">Verify before giving</h2>' +
+      '<button type="button" class="sheet-close" aria-label="Close verification details">×</button></div>' +
+    '<div class="status-badge">Applied — registration pending (Uganda)</div>' +
+    '<p>Nuhu Mufumba Foundation is based in Mbale, serving rural communities across the Elgon sub-region of Uganda. Formal registration is pending; please verify official channels directly with Founder &amp; Managing Director Nuhu Mufumba before giving.</p>' +
+    '<div class="copy-row"><span class="copy-value">' + EMAIL + '</span>' +
+      '<button type="button" class="copy-btn" data-copy="' + EMAIL + '">Copy email</button></div>' +
+    '<div class="copy-row"><span class="copy-value">' + PHONE_DISPLAY + '</span>' +
+      '<button type="button" class="copy-btn" data-copy="' + PHONE_COPY + '">Copy number</button></div>' +
+    '<button type="button" class="copy-btn" aria-expanded="false" aria-controls="verify-qr" data-qr-toggle>Show WhatsApp QR code</button>' +
+    '<div class="qr-panel" id="verify-qr" hidden><img src="' + QR + '" alt="QR code to open Nuhu Mufumba Foundation WhatsApp verification chat" width="220" height="220" loading="lazy"></div>' +
+    '<div class="donate-actions"><a class="btn btn-donate" href="https://gofund.me/f3449f47e" target="_blank" rel="noopener noreferrer">Donate on GoFundMe</a>' +
+      '<a class="btn btn-outline" href="' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">Verify via WhatsApp</a></div>' +
+    '<button type="button" class="share-btn" data-share>Share this page</button>';
+
+  document.body.appendChild(backdrop);
+  document.body.appendChild(sheet);
+  var closeBtn = sheet.querySelector('.sheet-close');
+  var lastFocus = null;
+  function openSheet() {
+    lastFocus = document.activeElement;
+    backdrop.classList.add('open');
+    sheet.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeSheet() {
+    backdrop.classList.remove('open');
+    sheet.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
   document.addEventListener('click', function (e) {
-    if (!document.body.classList.contains('nav-open')) return;
-    if (e.target.closest('#nav-toggle') || e.target.closest('#main-nav')) return;
-    setNav(false);
+    if (e.target.closest('[data-verify-open]')) { e.preventDefault(); openSheet(); return; }
+    if (e.target.closest('.sheet-close') || e.target === backdrop) { closeSheet(); return; }
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) { copyText(copyBtn.getAttribute('data-copy')); return; }
+    var qrBtn = e.target.closest('[data-qr-toggle]');
+    if (qrBtn) {
+      var panel = document.getElementById('verify-qr');
+      var open = qrBtn.getAttribute('aria-expanded') === 'true';
+      qrBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      qrBtn.textContent = open ? 'Show WhatsApp QR code' : 'Hide WhatsApp QR code';
+      if (panel) panel.hidden = open;
+      return;
+    }
+    if (e.target.closest('[data-share]')) { sharePage(); }
   });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 860) setNav(false);
+  document.addEventListener('keydown', function (e) {
+    if (!sheet.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key === 'Tab') {
+      var items = sheet.querySelectorAll('a[href], button:not([disabled])');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
+})();
+
+// Web Share API with copy-link fallback
+function sharePage() {
+  var data = { title: document.title, url: window.location.href };
+  if (navigator.share) {
+    navigator.share(data).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      copyText(data.url);
+    });
+  } else {
+    copyText(data.url);
+  }
 }
 
-// Gallery lightbox
-document.addEventListener('click', function (e) {
-  var img = e.target.closest('.gallery-item img');
-  if (!img) return;
-  var lb = document.createElement('div');
-  lb.className = 'lightbox';
-  lb.setAttribute('role', 'dialog');
-  lb.setAttribute('aria-label', 'Image preview');
-  lb.innerHTML = '<img src="' + img.src + '" alt="' + (img.alt || '') + '">';
-  function closeLb() { lb.remove(); document.removeEventListener('keydown', onKey); }
-  function onKey(ev) { if (ev.key === 'Escape') closeLb(); }
-  lb.addEventListener('click', closeLb);
-  document.addEventListener('keydown', onKey);
-  document.body.appendChild(lb);
-});
+// Gallery: tap to enlarge + swipe / arrow navigation
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item img'));
+  if (!items.length) return;
+  var index = 0;
+  var lb = null;
+
+  function render() {
+    var img = items[index];
+    lb.querySelector('img').src = img.currentSrc || img.src;
+    lb.querySelector('img').alt = img.alt || '';
+    lb.querySelector('.lightbox-caption').textContent = (index + 1) + ' / ' + items.length + (img.alt ? ' — ' + img.alt : '');
+  }
+  function step(delta) {
+    index = (index + delta + items.length) % items.length;
+    render();
+  }
+  function closeLb() {
+    if (!lb) return;
+    lb.remove();
+    lb = null;
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) {
+    if (!lb) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  }
+  document.addEventListener('click', function (e) {
+    var hit = e.target.closest('.gallery-item');
+    if (!hit) return;
+    var img = hit.querySelector('img');
+    index = items.indexOf(img);
+    if (index < 0) return;
+    lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo">×</button>' +
+      '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>' +
+      '<img alt="">' +
+      '<button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>' +
+      '<p class="lightbox-caption"></p>';
+    document.body.appendChild(lb);
+    document.body.style.overflow = 'hidden';
+    render();
+    lb.querySelector('.lightbox-close').focus();
+    document.addEventListener('keydown', onKey);
+  });
+  document.addEventListener('click', function (e) {
+    if (!lb) return;
+    if (e.target.closest('.lightbox-close') || e.target === lb) { closeLb(); return; }
+    if (e.target.closest('.lightbox-prev')) step(-1);
+    if (e.target.closest('.lightbox-next')) step(1);
+  });
+  var startX = null;
+  document.addEventListener('touchstart', function (e) {
+    if (!lb || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!lb || startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
+// Reels on Gallery load only when tapped
+(function () {
+  function loadInstagramSdk() {
+    if (window.instgrm && window.instgrm.Embeds) {
+      window.instgrm.Embeds.process();
+      return;
+    }
+    if (document.getElementById('instagram-embed-sdk')) return;
+    var s = document.createElement('script');
+    s.id = 'instagram-embed-sdk';
+    s.async = true;
+    s.src = 'https://www.instagram.com/embed.js';
+    s.onload = function () { if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+    document.body.appendChild(s);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-reel]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-reel');
+    var num = btn.getAttribute('aria-label').match(/Reel (\d)/);
+    var n = num ? num[1] : '1';
+    var wrap = document.createElement('div');
+    wrap.className = 'ig-embed';
+    wrap.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/' + id + '/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">' +
+      '<p><a href="https://www.instagram.com/reel/' + id + '/" target="_blank" rel="noopener noreferrer">Watch Feeding Outreach Reel ' + n + ' on Instagram</a></p></blockquote>';
+    btn.replaceWith(wrap);
+    loadInstagramSdk();
+  });
+})();
 
 // Gentle scroll reveals
 (function () {
@@ -92,169 +336,4 @@ document.addEventListener('click', function (e) {
     });
   }, { threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
-})();
-
-// Programme Explorer: filterable pillars + expandable details
-(function () {
-  var filters = document.querySelectorAll('[data-explorer-filter]');
-  var cards = document.querySelectorAll('[data-explorer-card]');
-  if (!filters.length || !cards.length) return;
-
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var value = btn.getAttribute('data-explorer-filter');
-      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      cards.forEach(function (card) {
-        var tags = (card.getAttribute('data-pillars') || '').split(/\s+/);
-        var match = value === 'all' || tags.indexOf(value) !== -1;
-        card.classList.toggle('is-hidden', !match);
-      });
-    });
-  });
-
-  document.querySelectorAll('[data-explorer-toggle]').forEach(function (toggle) {
-    var card = toggle.closest('[data-explorer-card]');
-    var details = card && card.querySelector('.explorer-details');
-    if (!details) return;
-    var extra = card ? card.querySelector('[data-explorer-extra]') : null;
-    // Progressive enhancement: content is visible without JS, collapsed on demand with JS.
-    details.hidden = true;
-    if (extra) extra.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'Explore this pillar';
-    toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-      toggle.textContent = open ? 'Explore this pillar' : 'Show less';
-      details.hidden = open;
-      if (extra) extra.hidden = open;
-    });
-  });
-})();
-
-// "Verify Before Giving" drawer — fully client-side
-(function () {
-  var EMAIL = 'nuhumf01@gmail.com';
-  var PHONE_DISPLAY = '+256 763 367 661';
-  var PHONE_COPY = '+256763367661';
-  var WHATSAPP_PREFLILL = 'https://wa.me/256763367661?text=Hello%20Nuhu%20Mufumba%20Foundation%2C%20I%20would%20like%20to%20coordinate%20a%20contribution%20and%20verify%20official%20giving%20details.';
-  var QR = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwa.me%2F256763367661';
-
-  var backdrop = document.createElement('div');
-  backdrop.className = 'drawer-backdrop';
-  backdrop.setAttribute('aria-hidden', 'true');
-
-  var drawer = document.createElement('aside');
-  drawer.className = 'verify-drawer';
-  drawer.id = 'verify-drawer';
-  drawer.setAttribute('role', 'dialog');
-  drawer.setAttribute('aria-modal', 'true');
-  drawer.setAttribute('aria-labelledby', 'verify-drawer-title');
-  drawer.setAttribute('aria-hidden', 'true');
-  drawer.innerHTML =
-    '<div class="drawer-head">' +
-      '<div><span class="eyebrow">Accountability</span><h2 id="verify-drawer-title">Verify Before Giving</h2></div>' +
-      '<button type="button" class="drawer-close" aria-label="Close verification details">×</button>' +
-    '</div>' +
-    '<div class="drawer-body">' +
-      '<div class="status-badge"><span class="status-dot" aria-hidden="true"></span>Applied — registration pending (Uganda)</div>' +
-      '<p>Nuhu Mufumba Foundation (NMF) is based in Mbale, Uganda, serving rural communities throughout the Elgon sub-region. Formal registration is currently pending; please contact Founder &amp; Managing Director Nuhu Mufumba directly to verify official channels before giving.</p>' +
-      '<div class="drawer-block">' +
-        '<h3>Email</h3>' +
-        '<div class="copy-row"><span class="copy-value">' + EMAIL + '</span>' +
-        '<button type="button" class="copy-btn" data-copy="' + EMAIL + '">Copy email</button></div>' +
-        '<p class="small-note"><a href="mailto:' + EMAIL + '">Send an email</a></p>' +
-      '</div>' +
-      '<div class="drawer-block">' +
-        '<h3>Phone / WhatsApp</h3>' +
-        '<div class="copy-row"><span class="copy-value">' + PHONE_DISPLAY + '</span>' +
-        '<button type="button" class="copy-btn" data-copy="' + PHONE_COPY + '">Copy number</button></div>' +
-        '<button type="button" class="copy-btn qr-toggle" aria-expanded="false" aria-controls="verify-qr">Show WhatsApp QR code</button>' +
-        '<div class="qr-panel" id="verify-qr" hidden><img src="' + QR + '" alt="QR code to open Nuhu Mufumba Foundation WhatsApp verification chat" width="220" height="220" loading="lazy"></div>' +
-      '</div>' +
-      '<div class="drawer-actions">' +
-        '<a class="btn btn-primary" href="https://gofund.me/f3449f47e" target="_blank" rel="noopener noreferrer">Donate on GoFundMe</a>' +
-        '<a class="btn btn-outline" href="' + WHATSAPP_PREFLILL + '" target="_blank" rel="noopener noreferrer">Verify via WhatsApp</a>' +
-      '</div>' +
-    '</div>';
-
-  document.body.appendChild(backdrop);
-  document.body.appendChild(drawer);
-
-  var toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.setAttribute('role', 'status');
-  toast.setAttribute('aria-live', 'polite');
-  document.body.appendChild(toast);
-  var toastTimer;
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
-  }
-
-  var lastFocus = null;
-  function openDrawer() {
-    lastFocus = document.activeElement;
-    backdrop.classList.add('open');
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    var closeBtn = drawer.querySelector('.drawer-close');
-    if (closeBtn) closeBtn.focus();
-  }
-  function closeDrawer() {
-    backdrop.classList.remove('open');
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-verify-open]')) {
-      e.preventDefault();
-      openDrawer();
-      return;
-    }
-    if (e.target.closest('.drawer-close') || e.target === backdrop) {
-      closeDrawer();
-      return;
-    }
-    var copy = e.target.closest('[data-copy]');
-    if (copy) {
-      var value = copy.getAttribute('data-copy');
-      var done = function () { showToast('Copied: ' + value); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, function () {
-          showToast('Copy failed — please select and copy manually.');
-        });
-      } else {
-        showToast('Copy unavailable — please select and copy manually.');
-      }
-      return;
-    }
-    var qrBtn = e.target.closest('.qr-toggle');
-    if (qrBtn) {
-      var panel = document.getElementById('verify-qr');
-      var open = qrBtn.getAttribute('aria-expanded') === 'true';
-      qrBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      qrBtn.textContent = open ? 'Show WhatsApp QR code' : 'Hide WhatsApp QR code';
-      if (panel) panel.hidden = open;
-    }
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (!drawer.classList.contains('open')) return;
-    if (e.key === 'Escape') { closeDrawer(); return; }
-    if (e.key === 'Tab') {
-      var focusable = drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      if (!focusable.length) return;
-      var first = focusable[0];
-      var last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
 })();
