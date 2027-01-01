@@ -2,12 +2,18 @@
 /index.php   /          301
 /about.php   /about/    301
 /programs.php  /programs/  301
-/appeals.php   /appeals/  301
+/appeals.php   /programs/  301
 /gallery.php   /gallery/  301
-/blog.php      /updates/  301
-/post.php      /updates/  301
+/blog.php      /gallery/  301
+/post.php      /gallery/  301
 /contact.php   /contact/  301
 /donate.php    /donate/   301
+
+# Merged pages -> new homes
+/appeals       /programs/  301
+/appeals/*     /programs/  301
+/updates       /gallery/   301
+/updates/*     /gallery/   301
 
 # Browsers that request the default favicon path
 /favicon.ico   /assets/images/favicon.ico  200

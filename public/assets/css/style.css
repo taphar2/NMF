@@ -243,6 +243,7 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
   overflow: hidden; display: flex; flex-direction: column; min-width: 0;
 }
 .card-img { width: 100%; height: 240px; object-fit: cover; display: block; border-radius: var(--radius); }
+.card-img.placeholder { height: 140px; display: grid; place-items: center; background: var(--green-soft); color: var(--green-dark); font-weight: 700; padding: var(--s-2); text-align: center; }
 .card-body { padding: var(--s-3); display: flex; flex-direction: column; flex: 1 1 auto; }
 .card-body p { color: var(--muted); max-width: 65ch; }
 .card-link { margin-top: auto; padding-top: var(--s-2); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
@@ -373,6 +374,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
 .trust-note { color: rgba(255, 255, 255, .86); font-size: .92rem; margin-top: var(--s-3); max-width: 65ch; }
 .appeal-group { margin-bottom: var(--s-6); }
 .appeal-group:last-child { margin-bottom: 0; }
+.appeal-group-title { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-bottom: var(--s-3); }
+.cta-divider { height: 1px; background: rgba(255, 255, 255, .28); margin: var(--s-5) auto; max-width: 60ch; }
 
 /* Instagram embeds & tap-to-load reels */
 .ig-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-3); align-items: start; }
