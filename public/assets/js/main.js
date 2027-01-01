@@ -43,61 +43,112 @@ function copyText(value) {
   }
 }
 
-// Full-screen mobile menu (X or Escape closes)
+// Floating round menu button + compact translucent two-column panel
 (function () {
-  var toggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('main-nav');
-  if (!toggle || !nav) return;
+  var header = document.querySelector('.site-header');
+  if (!nav || !header) return;
 
-  var menu = document.createElement('div');
-  menu.className = 'mobile-menu';
-  menu.id = 'mobile-menu';
-  menu.setAttribute('role', 'dialog');
-  menu.setAttribute('aria-modal', 'true');
-  menu.setAttribute('aria-label', 'Site menu');
-  menu.hidden = true;
+  var fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'nav-fab';
+  fab.id = 'nav-toggle';
+  fab.textContent = '☰';
+  fab.setAttribute('aria-label', 'Open menu');
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'menu-panel');
+
+  var panel = document.createElement('div');
+  panel.className = 'menu-panel';
+  panel.id = 'menu-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Site menu');
+  panel.hidden = true;
 
   var head = document.createElement('div');
-  head.className = 'mobile-menu-head';
-  head.innerHTML = '<span class="brand-name">Nuhu Mufumba Foundation</span>' +
-    '<button type="button" class="mobile-menu-close" aria-label="Close menu">×</button>';
+  head.className = 'menu-panel-head';
+  head.innerHTML = '<span class="menu-panel-title">Menu</span>' +
+    '<button type="button" class="menu-panel-close" aria-label="Close menu">×</button>';
   var links = document.createElement('nav');
-  links.className = 'mobile-menu-links';
-  links.innerHTML = nav.innerHTML;
-  menu.appendChild(head);
-  menu.appendChild(links);
-  document.body.appendChild(menu);
-  toggle.setAttribute('aria-controls', 'mobile-menu');
+  links.className = 'menu-panel-links';
+  nav.querySelectorAll('a').forEach(function (a) {
+    links.appendChild(a.cloneNode(true));
+  });
+  panel.appendChild(head);
+  panel.appendChild(links);
+  document.body.appendChild(fab);
+  document.body.appendChild(panel);
 
-  var closeBtn = menu.querySelector('.mobile-menu-close');
+  var closeBtn = panel.querySelector('.menu-panel-close');
   var lastFocus = null;
   function setMenu(open) {
-    menu.hidden = !open;
-    document.body.style.overflow = open ? 'hidden' : '';
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (open) {
+      panel.hidden = false;
+      requestAnimationFrame(function () { panel.classList.add('open'); });
+      fab.textContent = '×';
+      fab.setAttribute('aria-label', 'Close menu');
+      fab.setAttribute('aria-expanded', 'true');
+      fab.classList.add('is-visible');
       lastFocus = document.activeElement;
       closeBtn.focus();
-    } else if (lastFocus && lastFocus.focus) {
-      lastFocus.focus();
+    } else {
+      panel.classList.remove('open');
+      panel.hidden = true;
+      fab.textContent = '☰';
+      fab.setAttribute('aria-label', 'Open menu');
+      fab.setAttribute('aria-expanded', 'false');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      updateFab();
     }
   }
-  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  fab.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setMenu(panel.hidden);
+  });
   closeBtn.addEventListener('click', function () { setMenu(false); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) setMenu(false);
+  });
   document.addEventListener('keydown', function (e) {
-    if (menu.hidden) return;
+    if (panel.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
     if (e.key === 'Tab') {
-      var items = menu.querySelectorAll('a[href], button:not([disabled])');
+      var items = panel.querySelectorAll('a[href], button:not([disabled])');
       if (!items.length) return;
       var first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 1024 && !menu.hidden) setMenu(false); });
+  document.addEventListener('focusin', function (e) {
+    if (e.target === fab || panel.contains(e.target)) fab.classList.add('is-visible');
+  });
+
+  // Hide on scroll down, show on scroll up; ignore moves under 10px
+  var lastY = window.scrollY || 0;
+  var dir = 'up';
+  function updateFab() {
+    var y = window.scrollY || 0;
+    var delta = y - lastY;
+    if (Math.abs(delta) >= 10) {
+      dir = delta > 0 ? 'down' : 'up';
+      lastY = y;
+    }
+    var desktop = window.innerWidth >= 1024;
+    var headerGone = header.getBoundingClientRect().bottom <= 0;
+    var forced = !panel.hidden || document.activeElement === fab || panel.contains(document.activeElement);
+    var show = desktop
+      ? (headerGone && (dir === 'up' || forced))
+      : (forced || y <= 20 || dir === 'up');
+    fab.classList.toggle('is-visible', show);
+  }
+  window.addEventListener('scroll', updateFab, { passive: true });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 1024 && !panel.hidden) setMenu(false);
+    updateFab();
+  });
+  updateFab();
 })();
 
 // Floating translucent GoFundMe / WhatsApp buttons — only after the hero
