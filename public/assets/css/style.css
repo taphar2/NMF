@@ -5,7 +5,6 @@
   --green-dark: #184c30;
   --green-soft: #eaf3ee;
   --gold: #c89b2b;
-  --gold-soft: #fbf6e8;
   --ink: #1f2a24;
   --muted: #5a6861;
   --line: #dfe8e2;
@@ -29,15 +28,11 @@
   --radius: 16px;
   --pill: 999px;
 
-  /* Shadows (used sparingly) */
-  --shadow-sm: 0 2px 8px rgba(22, 40, 31, .05);
-  --shadow: 0 10px 30px rgba(22, 40, 31, .08);
-
-  /* Layout */
+    /* Layout */
   --max: 1120px;
   --container-pad: 20px;
-  --section-pad: 56px;
-  --nav-height: 60px;
+  --section-pad: 64px;
+  --nav-height: 64px;
   --transition: 0.2s ease;
 }
 
@@ -125,7 +120,7 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
 .btn-outline:hover { background: var(--green-soft); color: var(--green-dark); }
 /* Gold is reserved exclusively for donate buttons */
 .btn-donate, .btn-gold { background: var(--gold); color: var(--ink); }
-.btn-donate:hover, .btn-gold:hover { background: var(--gold); filter: brightness(.95); }
+.btn-donate:hover, .btn-gold:hover { background: #b98d22; color: var(--ink); filter: none; }
 .btn-sm { min-height: 44px; padding: 10px 20px; font-size: .94rem; }
 .btn-block { width: 100%; }
 :focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
